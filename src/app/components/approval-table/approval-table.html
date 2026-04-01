@@ -1,0 +1,33 @@
+<div class="table-container">
+	<table class="custom-table">
+		<thead>
+			<tr>
+				<th style="width: 50px;">
+					<input  type="checkbox" 
+									[(ngModel)]="isAllSelected" 
+									(change)="onCheckAll()"
+									[disabled]="isNoWaitListed"/>
+				</th>
+				<th>รายการ</th>
+				<th>เหตุผล</th>
+				<th>สถานะเอกสาร</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr *ngFor="let doc of documents">
+					<td>
+						<input 	type="checkbox" 
+										*ngIf="doc.status === 'W'"
+										[(ngModel)]="doc.isSelected"
+										(change)="onItemCheck()"/>
+						<input  type="checkbox"
+										disabled
+										*ngIf="doc.status !== 'W'"/>
+					</td>
+					<td>{{ doc.title }}</td>
+					<td>{{ doc.reason }}</td>
+					<td>{{ statusMap[doc.status] }}</td>
+			</tr>
+		</tbody>
+	</table>
+</div>

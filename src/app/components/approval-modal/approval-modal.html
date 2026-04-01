@@ -1,0 +1,25 @@
+<div class="modal-backdrop">
+  <div class="modal-top-header">
+    IT-03-{{topicNo}}
+  </div>
+  
+  <div class="modal-content">
+    
+    <div class="modal-header">
+      ยืนยันการ{{topicText}}
+    </div>
+
+    <div class="modal-body">
+      <div class="input-group">
+        <label for="reason">เหตุผล :</label>
+        <textarea id="reason" rows="5" [(ngModel)]="reason"></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-approve" (click)="confirm()">{{topicText}}</button>
+      <button class="btn btn-cancel" (click)="close()">ยกเลิก</button>
+    </div>
+
+  </div>
+</div>

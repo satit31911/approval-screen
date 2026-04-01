@@ -1,0 +1,56 @@
+
+$table-border-color: #000000;
+$table-header-bg: #0070C0;
+$table-header-text: #000000;
+$disabled-box-bg: #a0a0a0;
+$disabled-box-border: #777777;
+
+body {
+  font-family: 'Sarabun', 'Tahoma', sans-serif;
+  padding: 20px;
+}
+
+.table-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  overflow-x: auto;
+
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    height: auto;
+
+    th, td {
+      border: 1px solid $table-border-color;
+      padding: 8px 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: $table-header-bg;
+      color: $table-header-text;
+      font-weight: normal;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.5);
+      margin: 0;
+      cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+    }
+
+    .disabled-box {
+      width: 18px;
+      height: 18px;
+      background-color: $disabled-box-bg;
+      margin: 0 auto;
+      border: 1px solid $disabled-box-border;
+    }
+  }
+}

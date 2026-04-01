@@ -1,0 +1,24 @@
+<div class="header">IT-03-1</div>
+
+<div class="page">
+  <div class="content">
+    <loading *ngIf="isLoading"/>
+    <approval-modal
+      *ngIf="isConfirmApprove"
+      [topicText]="topicText"
+      [topicNo]="topicNo"
+      [status]="clickedStatus"
+      (approveEvent)="approveDocument($event)"
+      (rejectEvent)="rejectDocument($event)"
+      (closeEvent)="isConfirmApprove = $event"/>
+    <div class="content-block">
+      <div class="btn-block">
+        <div class="approve btn" (click)="onApprove()" [class.disabled]="isNoSelection">{{approveText}}</div>
+        <div class="cancel btn" (click)="onReject()" [class.disabled]="isNoSelection">{{rejectText}}</div>
+      </div>
+      <div class="table-block">
+        <approval-table [documents]="documents"/>
+      </div>
+    </div>
+  </div>
+</div>
